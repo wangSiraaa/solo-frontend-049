@@ -1,0 +1,19 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "seed": "node scripts/seed.js",
+    "publish": "node scripts/publish-all.js",
+    "start": "node server.js",
+    "e2e": "node scripts/e2e.js",
+    "test": "npm run seed && npm run publish && npm run e2e"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

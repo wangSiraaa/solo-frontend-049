@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泥石流教育展 · 演练与报名服务</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header>
+  <h1>泥石流教育展 · 演练与报名服务</h1>
+  <nav>
+    <button class="tab active" data-tab="public">公开演练清单</button>
+    <button class="tab" data-tab="receipt">回执回查</button>
+    <button class="tab" data-tab="instructor">教员入口</button>
+    <button class="tab" data-tab="feedback">现场反馈问卷</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 公众：浏览开放场次 + 下载匿名清单 -->
+  <section id="tab-public" class="pane active">
+    <p class="hint">选择一场开放演练后，才会加载下载子程序并显示下载入口；公开清单为匿名核对件，不含任何姓名或联系方式。</p>
+    <label>选择场次：
+      <select id="session-select"><option value="">— 请选择场次 —</option></select>
+    </label>
+    <div id="session-info" class="card hidden"></div>
+    <div id="publish-info" class="card hidden"></div>
+    <div id="download-zone" class="hidden">
+      <button id="btn-download-public">下载公开匿名清单（.txt）</button>
+      <p id="dl-status" class="hint"></p>
+    </div>
+  </section>
+
+  <!-- 个人：凭回执回查本人记录 -->
+  <section id="tab-receipt" class="pane">
+    <p class="hint">输入本人参加回执号，仅可查看本人记录；在公开清单中可凭“我的化名”核对自己是否在列。</p>
+    <input id="receipt-input" placeholder="rcpt_xxxxxxxx…" size="34" autocomplete="off">
+    <button id="btn-lookup">回查我的记录</button>
+    <pre id="receipt-result" class="card hidden"></pre>
+    <div id="withdraw-zone" class="hidden">
+      <button id="btn-withdraw" class="danger">撤回我的这笔报名</button>
+      <span id="withdraw-status" class="hint"></span>
+    </div>
+  </section>
+
+  <!-- 教员：令牌 + 本场实名名单，独立入口 -->
+  <section id="tab-instructor" class="pane">
+    <p class="hint">教员专用入口。需输入教员令牌，仅导出所选本场实名名单，与公开匿名清单完全分离。</p>
+    <label>教员令牌：<input id="instructor-token" type="password" size="30" autocomplete="off"></label><br>
+    <label>选择场次：
+      <select id="instructor-session"><option value="">— 请选择场次 —</option></select>
+    </label><br>
+    <button id="btn-download-instructor">下载本场实名名单（.csv）</button>
+    <p id="instructor-status" class="hint"></p>
+  </section>
+
+  <!-- 现场反馈问卷：只供现场统计 -->
+  <section id="tab-feedback" class="pane">
+    <p class="hint">现场反馈问卷仅用于展馆现场统计，提交后不提供任何读取或导出入口。</p>
+    <label>场次：<select id="fb-session"></select></label><br>
+    <label>评分：<select id="fb-score"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label><br>
+    <textarea id="fb-comment" rows="3" cols="40" placeholder="现场意见（选填）"></textarea><br>
+    <button id="btn-feedback">提交问卷</button>
+    <p id="fb-status" class="hint"></p>
+  </section>
+</main>
+<script src="/app.js" defer></script>
+</body>
+</html>
